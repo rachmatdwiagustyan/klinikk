@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h4>📊 Laporan Antrian Pasien</h4>
+
+    <form action="{% url 'hapus_laporan_hari_ini' %}" method="post">
+        {% csrf_token %}
+        <button class="btn btn-danger" onclick="return confirm('Yakin ingin menghapus SEMUA laporan hari ini?')">
+            <i class="bi bi-trash-fill"></i> Hapus Laporan Hari Ini
+        </button>
+    </form>
+</div>
+
+<table class="table table-bordered table-striped text-center">
+    <thead class="table-primary">
+        <tr>
+            <th>Tanggal</th>
+            <th>Nomor Antrian</th>
+            <th>Status</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for p in data %}
+        <tr>
+            <td>{{ p.tanggal }}</td>
+            <td class="fw-bold">{{ p.nomor_antrian }}</td>
+            <td>
+                {% if p.status == 'selesai' %}
+                <span class="badge bg-success">Selesai</span>
+                {% elif p.status == 'dipanggil' %}
+                <span class="badge bg-warning text-dark">Dipanggil</span>
+                {% else %}
+                <span class="badge bg-secondary">Menunggu</span>
+                {% endif %}
+            </td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="3">Belum ada data</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}
